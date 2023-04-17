@@ -1,0 +1,3 @@
+# Copy this to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars — it's in .gitignore
+seed_project_id = "my-seed-project-id"
