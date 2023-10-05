@@ -1,19 +1,29 @@
 # GCP Landing Zone — Self Learning Project
 
-> ⚠️ **Learning Project** — This is personal study code written to understand
-> GCP enterprise landing zone patterns. It is NOT production code and does not
-> contain any proprietary or company-specific information.
+> ⚠️ **Learning Project** — Personal study code for understanding GCP enterprise
+> landing zone patterns. Not production code. No company or proprietary data.
 
-## What I'm Learning
-- How to structure a GCP organization hierarchy with Terraform
-- Shared VPC design for multi-project environments
-- Org-level security policies and IAM best practices
-- Centralized logging and audit trails
+## What This Covers
 
-## Reference Material
+| Module | Concepts Studied |
+|--------|-----------------|
+| `bootstrap/` | Terraform SA, remote GCS state, chicken-and-egg bootstrapping |
+| `networking/` | Shared VPC, subnets, GKE secondary ranges, Cloud NAT, IAP firewall |
+| `org-policies/` | Boolean constraints, OS Login, SA key restrictions, external IP policy |
+| `logging/` | Org-level log sinks, BigQuery audit log dataset, writer identity IAM |
+
+## Key Things I Learned
+
+**Why Shared VPC?** Centralizes network control. Service projects can use
+subnets without managing their own firewall rules.
+
+**Why org policies instead of per-project config?** Org policies are enforced
+even if someone manually changes project settings. They're the security net.
+
+**Why separate logging project?** If a project is compromised, audit logs in
+that same project could be deleted. Separate project = separate blast radius.
+
+## Resources Used
 - [Google Cloud Architecture Framework](https://cloud.google.com/architecture/framework)
+- [Terraform Google Provider docs](https://registry.terraform.io/providers/hashicorp/google/latest/docs)
 - [GCP Landing Zone Blueprint](https://cloud.google.com/architecture/landing-zones)
-- [Terraform Google Provider](https://registry.terraform.io/providers/hashicorp/google/latest/docs)
-
-## Status
-🚧 Work in progress — adding modules as I study each topic.
